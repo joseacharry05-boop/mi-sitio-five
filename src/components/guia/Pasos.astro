@@ -1,0 +1,56 @@
+---
+import Seccion from "../ui/Seccion.astro";
+
+const pasos = [
+  {
+    titulo: "Revisa el empaque",
+    texto:
+      "Comprueba la fecha de vencimiento y que el sobre esté intacto. Si está dañado, reseco o vencido, no lo uses.",
+  },
+  {
+    titulo: "Ábrelo con cuidado",
+    texto: "Rompe el sobre con los dedos. No uses dientes, tijeras ni objetos con filo.",
+  },
+  {
+    titulo: "Colócalo antes de cualquier contacto",
+    texto:
+      "Verifica que se desenrolle hacia afuera, pellizca la punta para dejar espacio y colócalo cuando el pene esté erecto, antes de cualquier contacto genital.",
+  },
+  {
+    titulo: "Desenróllalo hasta la base",
+    texto:
+      "Si se rompe, se te cae o lo pusiste al revés, descártalo y usa uno nuevo. Nunca le des la vuelta para reutilizarlo.",
+  },
+  {
+    titulo: "Si usas lubricante, elige bien",
+    texto:
+      "Revisa en el empaque de qué material es el preservativo. Los lubricantes con aceite pueden dañar los de látex; los de base acuosa suelen ser compatibles.",
+  },
+  {
+    titulo: "Retíralo con cuidado",
+    texto:
+      "Sujétalo por la base y retira antes de que termine la erección. Quítalo, anúdalo, envuélvelo y tíralo a la basura (no al inodoro). Usa uno nuevo en cada relación.",
+  },
+];
+---
+
+<Seccion id="pasos" etiqueta="Paso a paso" titulo="Cómo usarlo correctamente.">
+  <ol class="grid gap-6 md:grid-cols-2" data-revelar-cascada>
+    {
+      pasos.map((p, i) => (
+        <li class="flex gap-4 rounded-marca borde-marca bg-superficie p-6 shadow-marca">
+          <span
+            class="flex size-10 shrink-0 items-center justify-center rounded-full bg-marca font-titulos font-bold text-marca-contraste"
+            aria-hidden="true"
+          >
+            {i + 1}
+          </span>
+          <div>
+            <h3 class="text-lg font-bold">{p.titulo}</h3>
+            <p class="mt-1 text-texto-suave">{p.texto}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Seccion>

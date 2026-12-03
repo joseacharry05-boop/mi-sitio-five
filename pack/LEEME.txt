@@ -1,0 +1,10 @@
+PACK DE FIVE
+
+fuentes/    -> Montserrat y Open Sans (.ttf)
+imagenes/   -> fotos de producto (producto-*.png/.jpg/.webp) y sobres-original.png
+logos/      -> logo-five.png
+
+Para agregar un producto o logo nuevo:
+  1. Copia el archivo aquí, con nombre sin espacios ni tildes (ej. producto-nuevo.png).
+  2. Producto: importa la imagen y agrega el objeto en src/datos/productos.ts.
+  3. Logo: cambia la ruta en src/components/Encabezado.astro y PiePagina.astro.

@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+import sobres from "@pack/imagenes/sobres-original.png";
+---
+
+<Seccion id="tira-sobres">
+  <div
+    class="grid items-center gap-10 rounded-marca borde-marca bg-superficie p-6 shadow-marca md:grid-cols-2 md:p-12"
+  >
+    <div data-revelar>
+      <p class="text-sm tracking-widest text-texto-suave uppercase">También en sobres</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
+        Original, en tira de sobres individuales.
+      </h2>
+      <p class="mt-4 text-texto-suave">
+        La línea Original también se presenta en tira de sobres, para tenerla siempre a la mano.
+      </p>
+      <div class="mt-6">
+        <Boton href="/productos#original">Ver Original</Boton>
+      </div>
+    </div>
+    <Image
+      src={sobres}
+      alt="Tira de sobres individuales de Five Original, en azul"
+      class="mx-auto max-h-96 w-auto object-contain"
+      data-revelar
+    />
+  </div>
+</Seccion>

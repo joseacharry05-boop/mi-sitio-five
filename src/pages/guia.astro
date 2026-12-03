@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Pasos from "../components/guia/Pasos.astro";
+import Conservacion from "../components/guia/Conservacion.astro";
+import Preguntas from "../components/guia/Preguntas.astro";
+---
+
+<Layout
+  title="Guía de uso | Five"
+  description="Aprende a usar y guardar correctamente tus preservativos Five y resuelve las dudas más comunes."
+>
+  <section id="presentacion" class="border-b border-borde">
+    <Contenedor class="py-16 md:py-20">
+      <p class="text-sm tracking-widest text-texto-suave uppercase">Guía de uso</p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-6xl" data-revelar>
+        Cuidarte empieza por usarlo bien.
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-texto-suave" data-revelar>
+        Seis pasos sencillos, cómo guardarlos y respuestas a las dudas más comunes.
+      </p>
+    </Contenedor>
+  </section>
+  <Pasos />
+  <Conservacion />
+  <Preguntas />
+</Layout>

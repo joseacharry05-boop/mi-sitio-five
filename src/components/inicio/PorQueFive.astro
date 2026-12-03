@@ -1,0 +1,39 @@
+---
+import Seccion from "../ui/Seccion.astro";
+
+const razones = [
+  {
+    titulo: "Siete líneas",
+    texto:
+      "Original, Hot, XL, Skin, Time, Extreme y Steel: distintas texturas y sensaciones para elegir según lo que buscas.",
+  },
+  {
+    titulo: "Cajas de 5",
+    texto: "Cada caja trae cinco preservativos premium, listos para llevar contigo.",
+  },
+  {
+    titulo: "Lubricante a mano",
+    texto:
+      "Varias líneas incluyen un sobre de lubricante. Revisa el empaque de cada una para confirmarlo.",
+  },
+];
+---
+
+<Seccion id="por-que-five" etiqueta="Por qué Five" titulo="Pensado para cuidarte.">
+  <ul class="grid gap-6 md:grid-cols-3" data-revelar-cascada>
+    {
+      razones.map((r, i) => (
+        <li class="rounded-marca borde-marca bg-superficie p-6 shadow-marca">
+          <span
+            class="flex size-10 items-center justify-center rounded-full bg-marca font-titulos font-bold text-marca-contraste"
+            aria-hidden="true"
+          >
+            {i + 1}
+          </span>
+          <h3 class="mt-4 text-xl font-bold">{r.titulo}</h3>
+          <p class="mt-2 text-texto-suave">{r.texto}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Seccion>

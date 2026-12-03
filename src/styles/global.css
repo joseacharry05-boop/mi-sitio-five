@@ -1,0 +1,148 @@
+/*
+  Hoja de estilos global.
+  Aquí viven las decisiones de diseño (tokens): tipografías, colores, esquinas, bordes y sombras.
+  Los valores salen del brief (pack/brief.md). Mientras no esté lleno,
+  Marca: Five.
+  Los componentes NO definen colores propios: usan las clases que salen de aquí
+  (bg-fondo, text-texto, bg-marca, font-titulos, rounded-marca, borde-marca, shadow-marca...).
+*/
+
+@import "tailwindcss";
+
+/* Tipografías locales (sección 4 del brief) */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../../pack/fuentes/Montserrat-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../../pack/fuentes/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../../pack/fuentes/OpenSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../../pack/fuentes/OpenSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   1. Tipografías locales (sección 4 del brief)
+   Los archivos están en pack/fuentes/. Por cada archivo, un @font-face:
+
+   @font-face {
+     font-family: "Nombre de la fuente";
+     src: url("../../pack/fuentes/archivo.woff2") format("woff2");
+     font-weight: 400;
+     font-style: normal;
+     font-display: swap;
+   }
+
+   format(): "woff2" para .woff2, "woff" para .woff,
+             "truetype" para .ttf, "opentype" para .otf
+   --------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------
+   2. Tokens de diseño (secciones 3, 4 y 5 del brief)
+   Cada variable crea clases de Tailwind. Ejemplo:
+   --color-marca  ->  bg-marca, text-marca, border-marca
+   La paleta por defecto de Tailwind (blue-500, red-300...) está
+   desactivada a propósito: solo existen estos colores.
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+
+  /* Base (7 colores) */
+  --color-fondo: #f5f7fa;
+  --color-superficie: #ffffff;
+  --color-texto: #0f1419;
+  --color-texto-suave: #4b5563;
+  --color-borde: #d9e0e8;
+  --color-marca: #0b6fb3;
+  --color-marca-contraste: #ffffff;
+
+  /* Negro de las cajas de Five: para bandas oscuras (texto claro encima) */
+  --color-caja: #0d0f12;
+
+  /* Un color por línea de producto (el de cada caja) */
+  --color-linea-original: #2ba3e8;
+  --color-linea-hot: #ff5a1f;
+  --color-linea-xl: #1fcb6b;
+  --color-linea-skin: #c99a82;
+  --color-linea-time: #ffc83d;
+  --color-linea-extreme: #e5283c;
+  --color-linea-steel: #8fa3c7;
+
+  --font-titulos: "Montserrat", sans-serif;
+  --font-texto: "Open Sans", sans-serif;
+
+  --radius-marca: 16px;
+  --shadow-marca: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+
+:root {
+  --borde-ancho: 1px;
+}
+
+/* Borde de la marca: grosor y color salen de los tokens. */
+@utility borde-marca {
+  border: var(--borde-ancho) solid var(--color-borde);
+}
+
+/* ---------------------------------------------------------------
+   3. Estilos base (etiquetas HTML sin clases)
+   --------------------------------------------------------------- */
+
+@layer base {
+  html {
+    @apply bg-fondo font-texto text-texto antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-titulos;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-marca text-marca-contraste;
+  }
+
+  /* Foco visible para quien navega con teclado. No lo quites. */
+  :focus-visible {
+    outline: 3px solid var(--color-texto);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Estado inicial de las animaciones (ver src/scripts/animaciones.ts).
+     La clase "animar" solo existe si hay JavaScript y el usuario no pidió
+     menos movimiento; sin ella, todo se ve normal. */
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}

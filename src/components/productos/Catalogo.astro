@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import Contenedor from "../ui/Contenedor.astro";
+import Boton from "../ui/Boton.astro";
+import { productos } from "../../datos/productos";
+---
+
+<div id="catalogo">
+  {
+    productos.map((p, i) => (
+      <section id={p.id} class="scroll-mt-24 py-12 md:py-16">
+        <Contenedor>
+          <article
+            class="grid items-center gap-8 overflow-hidden rounded-marca borde-marca bg-superficie p-6 shadow-marca md:grid-cols-2 md:gap-12 md:p-12"
+          >
+            <div
+              class:list={["-mx-6 -mt-6 h-3 md:col-span-2 md:-mx-12 md:-mt-12", p.barra]}
+              aria-hidden="true"
+            />
+            <div class:list={[i % 2 === 1 && "md:order-2"]} data-revelar>
+              <Image
+                src={p.imagen}
+                alt={p.alt}
+                class="mx-auto aspect-square w-full max-w-md object-contain"
+              />
+            </div>
+
+            <div data-revelar>
+              <p class="text-sm tracking-widest text-texto-suave uppercase">Five</p>
+              <h2 class="mt-1 text-4xl font-bold tracking-tight md:text-5xl">{p.nombre}</h2>
+              <p class="mt-2 text-xl font-semibold">{p.lema}</p>
+              <p class="mt-4 text-texto-suave">{p.descripcion}</p>
+
+              <ul class="mt-6 space-y-2">
+                {p.caracteristicas.map((c) => (
+                  <li class="flex items-start gap-3">
+                    <span class:list={["mt-2 size-3 shrink-0 rounded-full", p.barra]} aria-hidden="true" />
+                    <span>{c}</span>
+                  </li>
+                ))}
+                <li class="flex items-start gap-3">
+                  <span class:list={["mt-2 size-3 shrink-0 rounded-full", p.barra]} aria-hidden="true" />
+                  <span>Caja de 5 unidades</span>
+                </li>
+                {p.sobreLubricante && (
+                  <li class="flex items-start gap-3">
+                    <span class:list={["mt-2 size-3 shrink-0 rounded-full", p.barra]} aria-hidden="true" />
+                    <span>Incluye sobre de lubricante</span>
+                  </li>
+                )}
+              </ul>
+
+              <div class="mt-8">
+                <Boton href="/contacto">Quiero saber dónde comprar</Boton>
+              </div>
+            </div>
+          </article>
+        </Contenedor>
+      </section>
+    ))
+  }
+</div>

@@ -1,0 +1,31 @@
+---
+import Contenedor from "../ui/Contenedor.astro";
+import { productos } from "../../datos/productos";
+---
+
+<section id="presentacion" class="border-b border-borde">
+  <Contenedor class="py-16 md:py-20">
+    <p class="text-sm tracking-widest text-texto-suave uppercase">Productos</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-6xl" data-revelar>
+      Siete líneas, una para cada momento.
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-texto-suave" data-revelar>
+      Todas vienen en cajas de 5 unidades. Elige una línea para ver sus características.
+    </p>
+    <ul class="mt-8 flex flex-wrap gap-3" aria-label="Ir a una línea">
+      {
+        productos.map((p) => (
+          <li>
+            <a
+              href={`#${p.id}`}
+              class="inline-flex items-center gap-2 rounded-full borde-marca bg-superficie px-4 py-2 font-semibold hover:opacity-85"
+            >
+              <span class:list={["size-3 rounded-full", p.barra]} aria-hidden="true" />
+              {p.nombre}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Contenedor>
+</section>
