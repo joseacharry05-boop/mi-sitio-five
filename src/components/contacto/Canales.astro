@@ -10,7 +10,7 @@ import { redes, sitio } from "../../datos/sitio";
   <ul class="grid gap-6 md:grid-cols-3" data-revelar-cascada>
     {
       sitio.correo && (
-        <li class="rounded-marca borde-marca bg-superficie p-6 shadow-marca">
+        <li class="rounded-marca bg-superficie p-6 shadow-marca borde-marca">
           <h3 class="text-lg font-bold">Correo</h3>
           <a
             href={`mailto:${sitio.correo}`}
@@ -23,7 +23,7 @@ import { redes, sitio } from "../../datos/sitio";
     }
     {
       sitio.whatsapp && (
-        <li class="rounded-marca borde-marca bg-superficie p-6 shadow-marca">
+        <li class="rounded-marca bg-superficie p-6 shadow-marca borde-marca">
           <h3 class="text-lg font-bold">WhatsApp</h3>
           <a
             href={sitio.whatsapp}
@@ -36,7 +36,7 @@ import { redes, sitio } from "../../datos/sitio";
     }
     {
       redes.map((r) => (
-        <li class="rounded-marca borde-marca bg-superficie p-6 shadow-marca">
+        <li class="rounded-marca bg-superficie p-6 shadow-marca borde-marca">
           <h3 class="text-lg font-bold">{r.nombre}</h3>
           <a
             href={r.href}

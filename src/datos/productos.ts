@@ -59,7 +59,8 @@ export const productos: Producto[] = [
     id: "xl",
     nombre: "XL",
     lema: "Tamaño grande, ultra delgados",
-    descripcion: "Cinco preservativos premium de tamaño grande, pensados para quienes buscan más espacio.",
+    descripcion:
+      "Cinco preservativos premium de tamaño grande, pensados para quienes buscan más espacio.",
     caracteristicas: ["Preservativos premium", "Tamaño grande", "Ultra delgados"],
     sobreLubricante: true,
     imagen: xl,

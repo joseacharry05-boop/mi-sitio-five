@@ -12,7 +12,15 @@ import { basename, dirname, join } from "node:path";
 
 const CSS = "src/styles/global.css";
 const BRIEF = "pack/brief.md";
-const TOKENS_BASE = ["fondo", "superficie", "texto", "texto-suave", "borde", "marca", "marca-contraste"];
+const TOKENS_BASE = [
+  "fondo",
+  "superficie",
+  "texto",
+  "texto-suave",
+  "borde",
+  "marca",
+  "marca-contraste",
+];
 // Five: negro de las cajas + un color por línea de producto
 const TOKENS_EXTRA = [
   "caja",

@@ -11,10 +11,14 @@ import { productos } from "../../datos/productos";
         <li class="flex">
           <a
             href={`/productos#${p.id}`}
-            class="group flex w-full flex-col overflow-hidden rounded-marca borde-marca bg-superficie shadow-marca transition hover:-translate-y-1 motion-reduce:transition-none"
+            class="group flex w-full flex-col overflow-hidden rounded-marca bg-superficie shadow-marca transition borde-marca hover:-translate-y-1 motion-reduce:transition-none"
           >
             <div class="bg-superficie p-6">
-              <Image src={p.imagen} alt={p.alt} class="mx-auto aspect-square w-full object-contain" />
+              <Image
+                src={p.imagen}
+                alt={p.alt}
+                class="mx-auto aspect-square w-full object-contain"
+              />
             </div>
             <div class:list={["h-2 w-full", p.barra]} aria-hidden="true" />
             <div class="flex flex-1 flex-col gap-1 p-5">

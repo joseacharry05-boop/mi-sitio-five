@@ -7,3 +7,7 @@
 - Favicons, `og.jpg` y `site.webmanifest` regenerados.
 - Corregido: BOM en archivos `.astro` y clase `text-white` inexistente en el formulario.
 - Pendiente (placeholders): correo, WhatsApp, redes y `site` en `astro.config.mjs`.
+
+## TC1
+- Favicon (svg, png 96, ico, apple-touch-icon 180, manifest + 192/512) en `public/` y enlazados en `Layout.astro`.
+- Open Graph: `og.jpg` (1200 × 630) en `public/`, `site` en `astro.config.mjs` y 7 etiquetas `og:`/`twitter:` en el `<head>`.
