@@ -9,8 +9,8 @@
 import type { ImageMetadata } from "astro";
 
 import original from "@pack/imagenes/producto-original.png";
-import hot from "@pack/imagenes/producto-hot.jpg";
-import xl from "@pack/imagenes/producto-xl.jpg";
+import hot from "@pack/imagenes/producto-hot.png";
+import xl from "@pack/imagenes/producto-xl.png";
 import skin from "@pack/imagenes/producto-skin.png";
 import time from "@pack/imagenes/producto-time.png";
 import extreme from "@pack/imagenes/producto-extreme.png";

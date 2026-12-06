@@ -1,0 +1,26 @@
+---
+/*
+  Botón flotante de WhatsApp (todas las páginas).
+  El número y el mensaje salen de src/datos/sitio.ts. Sin número, no se dibuja.
+*/
+import { enlaceWhatsApp } from "../datos/sitio";
+
+const href = enlaceWhatsApp();
+---
+
+{
+  href && (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)"
+      class="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-marca px-5 py-3 font-bold text-marca-contraste shadow-marca transition hover:opacity-85 motion-reduce:transition-none"
+    >
+      <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+        <path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+      </svg>
+      WhatsApp
+    </a>
+  )
+}

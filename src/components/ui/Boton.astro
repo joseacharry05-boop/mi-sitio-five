@@ -2,20 +2,24 @@
 /*
   Botón reutilizable. Su estilo sale de los tokens (marca, radio, borde, sombra).
   - Con `href` se dibuja como enlace <a> (para navegar).
-  - Sin `href` se dibuja como <button> (para acciones, por ejemplo un formulario).
+  - Sin `href` se dibuja como <button> (para acciones).
+  - `externo` abre el enlace en una pestaña nueva (WhatsApp, redes).
+  - `id` permite que un script encuentre el botón.
 
   Uso:
-    <Boton href="#contacto">Escríbenos</Boton>
-    <Boton variante="secundario" href="#servicios">Ver servicios</Boton>
+    <Boton href="/productos">Ver productos</Boton>
+    <Boton variante="secundario" href="/guia">Guía de uso</Boton>
 */
 
 interface Props {
   href?: string;
   variante?: "primario" | "secundario";
   type?: "button" | "submit";
+  externo?: boolean;
+  id?: string;
 }
 
-const { href, variante = "primario", type = "button" } = Astro.props;
+const { href, variante = "primario", type = "button", externo = false, id } = Astro.props;
 
 const base =
   "inline-flex items-center gap-2 rounded-marca borde-marca px-5 py-3 font-bold shadow-marca transition hover:opacity-85 motion-reduce:transition-none";
@@ -28,11 +32,17 @@ const variantes = {
 
 {
   href ? (
-    <a href={href} class:list={[base, variantes[variante]]}>
+    <a
+      id={id}
+      href={href}
+      target={externo ? "_blank" : undefined}
+      rel={externo ? "noopener noreferrer" : undefined}
+      class:list={[base, variantes[variante]]}
+    >
       <slot />
     </a>
   ) : (
-    <button type={type} class:list={[base, variantes[variante]]}>
+    <button id={id} type={type} class:list={[base, variantes[variante]]}>
       <slot />
     </button>
   )

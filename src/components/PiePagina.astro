@@ -2,13 +2,14 @@
 import { Image } from "astro:assets";
 import Contenedor from "./ui/Contenedor.astro";
 import logo from "@pack/logos/logo-five.png";
-import { menu, redes, sitio } from "../datos/sitio";
+import { enlaceWhatsApp, menu, redes, sitio } from "../datos/sitio";
 
 const anio = new Date().getFullYear();
+const whatsapp = enlaceWhatsApp();
 ---
 
 <footer class="border-t border-borde bg-superficie text-sm">
-  <Contenedor class="flex flex-col gap-6 py-8">
+  <Contenedor class="flex flex-col gap-6 pt-8 pb-24 sm:pb-8">
     <div class="flex flex-col gap-3">
       <Image src={logo} alt="Five" class="h-10 w-auto self-start" />
       <p class="max-w-xl text-texto-suave">
@@ -35,7 +36,7 @@ const anio = new Date().getFullYear();
       <p>{sitio.pie || `© ${anio} ${sitio.nombre}`}</p>
 
       {
-        (sitio.correo || redes.length > 0) && (
+        (sitio.correo || whatsapp || redes.length > 0) && (
           <ul class="flex flex-wrap gap-4">
             {sitio.correo && (
               <li>
@@ -44,9 +45,26 @@ const anio = new Date().getFullYear();
                 </a>
               </li>
             )}
+            {whatsapp && (
+              <li>
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline underline-offset-4"
+                >
+                  WhatsApp
+                </a>
+              </li>
+            )}
             {redes.map((red) => (
               <li>
-                <a href={red.href} class="underline underline-offset-4">
+                <a
+                  href={red.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline underline-offset-4"
+                >
                   {red.nombre}
                 </a>
               </li>

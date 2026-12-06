@@ -3,6 +3,11 @@ import { Image } from "astro:assets";
 import Contenedor from "../ui/Contenedor.astro";
 import Boton from "../ui/Boton.astro";
 import { productos } from "../../datos/productos";
+import { enlaceWhatsApp } from "../../datos/sitio";
+
+/* WhatsApp con el nombre de la línea. Sin número configurado, lleva a Contacto. */
+const consulta = (nombre: string) =>
+  enlaceWhatsApp(`Hola, me interesa Five ${nombre}. ¿Dónde puedo comprarlo?`);
 ---
 
 <div id="catalogo">
@@ -58,7 +63,12 @@ import { productos } from "../../datos/productos";
               </ul>
 
               <div class="mt-8">
-                <Boton href="/contacto">Quiero saber dónde comprar</Boton>
+                <Boton
+                  href={consulta(p.nombre) || "/contacto"}
+                  externo={Boolean(consulta(p.nombre))}
+                >
+                  Quiero saber dónde comprar
+                </Boton>
               </div>
             </div>
           </article>

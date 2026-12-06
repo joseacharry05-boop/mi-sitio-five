@@ -9,8 +9,11 @@ export const sitio = {
   nombre: "Five",
   descripcion:
     "Five: preservativos premium en siete líneas (Original, Hot, XL, Skin, Time, Extreme y Steel). Conoce cada una y aprende a usarlos correctamente.",
-  correo: "contacto@five.example", // CAMBIAR por tu correo real
-  whatsapp: "", // CAMBIAR: enlace tipo https://wa.me/593XXXXXXXXX (vacío = no se muestra)
+  correo: "joseacharry.05@gmail.com", // CAMBIAR por tu correo real
+  // CAMBIAR: solo números, con código de país y sin "+" ni espacios. Ej.: 593987654321
+  // Mientras esté vacío, el botón de WhatsApp no se muestra.
+  whatsappNumero: "593963355143",
+  mensajeWhatsApp: "Hola, quiero información sobre los productos Five.",
   pie: "© 2026 Five. Todos los derechos reservados.",
   animacion: "sutil" as "ninguna" | "sutil" | "marcada",
 };
@@ -36,4 +39,16 @@ export const menu: { texto: string; href: string }[] = [
 ];
 
 /* Redes sociales: agrega las tuyas, ej. { nombre: "Instagram", href: "https://instagram.com/..." } */
-export const redes: { nombre: string; href: string }[] = [];
+export const redes: { nombre: string; href: string }[] = [
+  { nombre: "Instagram", href: "https://www.instagram.com/tu_usuario" },
+  { nombre: "Facebook", href: "https://www.facebook.com/tu_pagina" },
+];
+
+/*
+  Enlace de WhatsApp con el mensaje ya escrito.
+  Devuelve "" si todavía no hay número (así nunca se dibuja un botón roto).
+*/
+export function enlaceWhatsApp(mensaje: string = sitio.mensajeWhatsApp): string {
+  const numero = sitio.whatsappNumero.replace(/\D/g, "");
+  return numero ? `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}` : "";
+}

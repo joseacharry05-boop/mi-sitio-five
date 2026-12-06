@@ -7,6 +7,7 @@
 import "../styles/global.css";
 import Encabezado from "../components/Encabezado.astro";
 import PiePagina from "../components/PiePagina.astro";
+import BotonWhatsApp from "../components/BotonWhatsApp.astro";
 import { sitio } from "../datos/sitio";
 
 interface Props {
@@ -69,6 +70,7 @@ const imagenOG = new URL("/og.jpg", Astro.site).href;
     </main>
 
     <PiePagina />
+    <BotonWhatsApp />
 
     <script>
       import { iniciarAnimaciones } from "../scripts/animaciones";

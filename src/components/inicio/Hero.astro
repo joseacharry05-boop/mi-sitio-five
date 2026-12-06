@@ -1,10 +1,16 @@
 ---
+/*
+  Portada con el TRUCO: selector de línea por color.
+  Los 7 círculos salen de src/datos/productos.ts (nombre, lema, color e imagen).
+  Al elegir uno, el script src/scripts/selector-linea.ts cambia la caja, el halo,
+  el nombre, el lema y el enlace "Ver ...". Sin JavaScript se ve la primera línea.
+*/
 import { Image } from "astro:assets";
 import Contenedor from "../ui/Contenedor.astro";
 import Boton from "../ui/Boton.astro";
-import original from "@pack/imagenes/producto-original.png";
-import time from "@pack/imagenes/producto-time.png";
-import extreme from "@pack/imagenes/producto-extreme.png";
+import { productos } from "../../datos/productos";
+
+const inicial = productos[0];
 ---
 
 <section id="inicio" class="bg-caja text-marca-contraste">
@@ -15,8 +21,7 @@ import extreme from "@pack/imagenes/producto-extreme.png";
         Protección premium, siete formas de elegir.
       </h1>
       <p class="mt-6 max-w-xl text-lg text-borde" data-revelar>
-        Five reúne siete líneas en cajas de 5 unidades: Original, Hot, XL, Skin, Time, Extreme y
-        Steel. Encuentra la que va contigo.
+        Five reúne siete líneas en cajas de 5 unidades. Toca un color y descubre cada una.
       </p>
       <div class="mt-8 flex flex-wrap gap-4" data-revelar>
         <Boton href="/productos">Ver productos</Boton>
@@ -24,10 +29,73 @@ import extreme from "@pack/imagenes/producto-extreme.png";
       </div>
     </div>
 
-    <div class="flex items-end justify-center gap-2 sm:gap-4" data-revelar>
-      <Image src={time} alt="Caja amarilla de Five Time" class="w-1/4" loading="eager" />
-      <Image src={original} alt="Caja azul de Five Original" class="w-2/5" loading="eager" />
-      <Image src={extreme} alt="Caja roja de Five Extreme" class="w-1/4" loading="eager" />
+    <div
+      id="selector-linea"
+      class="mx-auto flex w-full max-w-md flex-col items-center gap-6"
+      data-revelar
+    >
+      <div class="relative aspect-square w-full">
+        <div
+          data-halo
+          class:list={[
+            "absolute inset-[6%] rounded-full opacity-40 transition-colors duration-300 motion-reduce:transition-none",
+            inicial.barra,
+          ]}
+          aria-hidden="true"
+        >
+        </div>
+        {
+          productos.map((p, i) => (
+            <Image
+              src={p.imagen}
+              alt={p.alt}
+              data-linea-imagen={p.id}
+              hidden={i !== 0}
+              widths={[400, 800]}
+              sizes="(min-width: 448px) 448px, 100vw"
+              loading="eager"
+              class="absolute inset-0 size-full object-contain"
+            />
+          ))
+        }
+      </div>
+
+      <div class="text-center" aria-live="polite">
+        <p data-actual-nombre class="font-titulos text-3xl font-bold">Five {inicial.nombre}</p>
+        <p data-actual-lema class="mt-1 text-borde">{inicial.lema}</p>
+      </div>
+
+      <ul
+        class="flex max-w-56 flex-wrap justify-center gap-3 md:max-w-none"
+        aria-label="Elegir una línea"
+      >
+        {
+          productos.map((p, i) => (
+            <li>
+              <button
+                type="button"
+                data-linea={p.id}
+                data-nombre={p.nombre}
+                data-lema={p.lema}
+                aria-pressed={i === 0 ? "true" : "false"}
+                aria-label={`Five ${p.nombre}: ${p.lema}`}
+                class:list={[
+                  "size-11 cursor-pointer rounded-full ring-offset-2 ring-offset-caja transition aria-pressed:ring-4 aria-pressed:ring-marca-contraste motion-reduce:transition-none",
+                  p.barra,
+                ]}
+              />
+            </li>
+          ))
+        }
+      </ul>
+
+      <Boton id="selector-ver" href={`/productos#${inicial.id}`}>Ver {inicial.nombre}</Boton>
     </div>
   </Contenedor>
 </section>
+
+<script>
+  import { iniciarSelectorLinea } from "../../scripts/selector-linea";
+
+  iniciarSelectorLinea();
+</script>

@@ -7,7 +7,7 @@
   3. Tipografías: cada archivo de un @font-face existe (en pack/fuentes/).
 */
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 const CSS = "src/styles/global.css";
@@ -103,6 +103,27 @@ for (const [, ruta] of css.matchAll(/url\(\s*["']?([^"')]+\.(?:woff2?|ttf|otf))[
   }
 }
 
+// 4. Enlaces vacíos (href="#") en src/
+const recorrer = (carpeta) =>
+  readdirSync(carpeta, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? recorrer(join(carpeta, e.name)) : [join(carpeta, e.name)],
+  );
+for (const archivo of recorrer("src").filter((f) => /\.(astro|ts)$/.test(f))) {
+  if (/href=["']#["']/.test(readFileSync(archivo, "utf8"))) {
+    errores.push(`${archivo} tiene un enlace href="#" que no lleva a ningún lado.`);
+  }
+}
+
+// 5. Datos de contacto pendientes (solo avisa)
+const avisos = [];
+const datos = readFileSync("src/datos/sitio.ts", "utf8");
+if (/whatsappNumero:\s*""/.test(datos))
+  avisos.push("Falta whatsappNumero en src/datos/sitio.ts: el botón de WhatsApp no se muestra.");
+if (/correo:\s*"[^"]*\.example"/.test(datos))
+  avisos.push("El correo de src/datos/sitio.ts es de prueba (.example): cámbialo por el real.");
+if (/export const redes[^=]*=\s*\[\s*\]/.test(datos))
+  avisos.push("La lista redes de src/datos/sitio.ts está vacía.");
+
 // Resultado
 console.log("Revisión de marca");
 console.log(tabla.join("\n"));
@@ -111,6 +132,8 @@ const pendientes = existsSync(BRIEF)
   ? (readFileSync(BRIEF, "utf8").match(/POR DEFINIR/g) ?? []).length
   : 0;
 if (pendientes > 0) console.log(`  Aviso: el brief tiene ${pendientes} campos POR DEFINIR.`);
+
+for (const aviso of avisos) console.log(`  Aviso: ${aviso}`);
 
 if (errores.length > 0) {
   console.error("\nLa marca no cumple los límites del brief:");

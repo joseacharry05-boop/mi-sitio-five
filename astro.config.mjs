@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://five-preservativos.pages.dev",
+  site: "https://mi-sitio-five.pages.dev",
   vite: {
     plugins: [tailwindcss()],
   },

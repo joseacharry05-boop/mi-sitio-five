@@ -17,7 +17,8 @@ Abre http://localhost:4321. En PowerShell, si `npm` da error de scripts, usa `np
 | Qué | Dónde |
 | --- | --- |
 | Productos (textos, fotos, colores) | `src/datos/productos.ts` |
-| Correo, WhatsApp, redes, menú | `src/datos/sitio.ts` |
+| Correo, número de WhatsApp, redes, menú | `src/datos/sitio.ts` |
+| Truco (selector de línea) | `src/components/inicio/Hero.astro` y `src/scripts/selector-linea.ts` |
 | Colores, tipografías, esquinas | `src/styles/global.css` |
 | Dirección web del sitio | `astro.config.mjs` (`site`) |
 | Fotos y logos | `pack/imagenes/`, `pack/logos/` |

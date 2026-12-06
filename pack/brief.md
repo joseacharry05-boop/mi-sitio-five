@@ -34,17 +34,17 @@ Intensidad: sutil.
 | Inicio | `/` | `src/pages/index.astro` |
 | Productos | `/productos` | `src/pages/productos.astro` |
 | Guía de uso | `/guia` | `src/pages/guia.astro` |
-| Contacto | `/contacto` | `src/pages/contacto.astro` |
+| Contacto | `/contacto` | `src/pages/contacto.astro` (WhatsApp, correo y redes; el formulario pasó a opcional) |
 | Privacidad | `/privacidad` | `src/pages/privacidad.astro` |
 
 ## 7. Imágenes y logos (en `pack/`)
 
 | Archivo | Uso |
 | --- | --- |
-| `logos/logo-five.png` | Encabezado y pie |
-| `imagenes/producto-original.png`, `-hot.jpg`, `-xl.jpg`, `-skin.png`, `-time.png`, `-extreme.png`, `-steel.webp` | Una por línea (`src/datos/productos.ts`) |
+| `logos/logo-five.png` | Encabezado y pie (1000 px de ancho) |
+| `imagenes/producto-original.png`, `-hot.png`, `-xl.png`, `-skin.png`, `-time.png`, `-extreme.png`, `-steel.webp` | Una por línea (`src/datos/productos.ts`) |
 | `imagenes/sobres-original.png` | Tira de sobres de Original (Inicio) |
 
 ## 8. Datos a completar
 
-Correo, WhatsApp y redes: `src/datos/sitio.ts`. Dirección web: `astro.config.mjs` (`site`).
+Correo, número de WhatsApp (`whatsappNumero`) y redes: `src/datos/sitio.ts`. Dirección web: `astro.config.mjs` (`site`).

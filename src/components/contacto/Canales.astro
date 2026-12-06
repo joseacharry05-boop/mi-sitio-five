@@ -1,47 +1,46 @@
 ---
 import Seccion from "../ui/Seccion.astro";
-import { redes, sitio } from "../../datos/sitio";
+import { enlaceWhatsApp, redes, sitio } from "../../datos/sitio";
+
+const whatsapp = enlaceWhatsApp();
+const tarjeta = "rounded-marca borde-marca bg-superficie p-6 shadow-marca";
+const enlace = "mt-2 inline-block font-semibold text-marca underline underline-offset-4";
 ---
 
 <Seccion id="canales-contacto" etiqueta="Contacto" titulo="Hablemos.">
   <p class="-mt-4 mb-8 max-w-2xl text-lg text-texto-suave">
-    ¿Dudas sobre una línea o quieres saber dónde comprar Five? Escríbenos.
+    ¿Dudas sobre una línea o quieres saber dónde comprar Five? Escríbenos por el canal que
+    prefieras.
   </p>
   <ul class="grid gap-6 md:grid-cols-3" data-revelar-cascada>
     {
-      sitio.correo && (
-        <li class="rounded-marca bg-superficie p-6 shadow-marca borde-marca">
-          <h3 class="text-lg font-bold">Correo</h3>
-          <a
-            href={`mailto:${sitio.correo}`}
-            class="mt-2 inline-block font-semibold text-marca underline underline-offset-4"
-          >
-            {sitio.correo}
-          </a>
-        </li>
-      )
-    }
-    {
-      sitio.whatsapp && (
-        <li class="rounded-marca bg-superficie p-6 shadow-marca borde-marca">
+      whatsapp && (
+        <li class={tarjeta}>
           <h3 class="text-lg font-bold">WhatsApp</h3>
-          <a
-            href={sitio.whatsapp}
-            class="mt-2 inline-block font-semibold text-marca underline underline-offset-4"
-          >
+          <p class="mt-1 text-texto-suave">La forma más rápida de saber dónde comprar.</p>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" class={enlace}>
             Escríbenos por WhatsApp
           </a>
         </li>
       )
     }
     {
+      sitio.correo && (
+        <li class={tarjeta}>
+          <h3 class="text-lg font-bold">Correo</h3>
+          <p class="mt-1 text-texto-suave">Para consultas con más detalle.</p>
+          <a href={`mailto:${sitio.correo}`} class={enlace}>
+            {sitio.correo}
+          </a>
+        </li>
+      )
+    }
+    {
       redes.map((r) => (
-        <li class="rounded-marca bg-superficie p-6 shadow-marca borde-marca">
+        <li class={tarjeta}>
           <h3 class="text-lg font-bold">{r.nombre}</h3>
-          <a
-            href={r.href}
-            class="mt-2 inline-block font-semibold text-marca underline underline-offset-4"
-          >
+          <p class="mt-1 text-texto-suave">Síguenos y conoce las novedades.</p>
+          <a href={r.href} target="_blank" rel="noopener noreferrer" class={enlace}>
             Visitar {r.nombre}
           </a>
         </li>
